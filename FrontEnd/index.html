@@ -1,0 +1,497 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Eventify | Music Event Management</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="layout">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <a href="#" class="brand">
+            <span class="brand-icon">🎵</span>
+
+            <span>
+                <strong>Eventify</strong>
+                <small>MUSIC EVENT MANAGEMENT</small>
+            </span>
+        </a>
+
+        <div class="side-caption">WORKSPACE</div>
+
+        <a href="#dashboard" class="nav-item active">
+            🏠 Dashboard
+        </a>
+
+        <a href="#events" class="nav-item">
+            🎤 Music Events
+        </a>
+
+        <div class="sidebar-promo">
+            <div class="promo-icon">🎧</div>
+
+            <strong>Feel the rhythm!</strong>
+
+            <p>
+                Organise concerts, manage artists and bring unforgettable music experiences to life.
+            </p>
+        </div>
+
+        <div class="side-footer">
+            EVENTIFY <span>✦</span> ADMIN
+            <br>
+            <small>Spring Boot + MySQL</small>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="main">
+
+        <!-- HEADER -->
+
+        <header class="header" id="dashboard">
+
+            <div>
+                <div class="breadcrumb">WORKSPACE / OVERVIEW</div>
+
+                <h1>Music Event Dashboard</h1>
+
+                <p class="subheading">
+                    Discover, organise and manage your music events in one place.
+                </p>
+            </div>
+
+            <div class="header-actions">
+
+                <div class="api-status">
+                    <i id="statusDot" class="status-dot pending"></i>
+                    <span id="statusText">Connecting...</span>
+                </div>
+
+                <button class="button primary" id="addBtn">
+                    ＋ Create Event
+                </button>
+
+            </div>
+
+        </header>
+
+
+        <!-- STATISTICS -->
+
+        <section class="stats-grid">
+
+            <article class="stat-card stat-feature">
+                <div class="stat-label">
+                    Total events
+                    <span class="stat-symbol">🎵</span>
+                </div>
+
+                <div class="stat-number" id="totalEvents">0</div>
+
+                <div class="stat-note">Events in your database</div>
+            </article>
+
+
+            <article class="stat-card">
+                <div class="stat-label">
+                    Upcoming events
+                    <span class="stat-symbol green">🎤</span>
+                </div>
+
+                <div class="stat-number" id="upcomingEvents">0</div>
+
+                <div class="stat-note">Scheduled for the future</div>
+            </article>
+
+
+            <article class="stat-card">
+                <div class="stat-label">
+                    Completed events
+                    <span class="stat-symbol blue">🏆</span>
+                </div>
+
+                <div class="stat-number" id="completedEvents">0</div>
+
+                <div class="stat-note">Successfully completed</div>
+            </article>
+
+
+            <article class="stat-card">
+                <div class="stat-label">
+                    Average ticket price
+                    <span class="stat-symbol gold">🎟️</span>
+                </div>
+
+                <div class="stat-number" id="averagePrice">₹0</div>
+
+                <div class="stat-note">Across all listed events</div>
+            </article>
+
+        </section>
+
+
+        <!-- WELCOME BANNER -->
+
+        <section class="welcome-banner">
+
+            <div>
+                <div class="banner-kicker">
+                    MUSIC · ARTISTS · EXPERIENCES
+                </div>
+
+                <h2>Where every beat creates a memory! 🎶</h2>
+
+                <p>
+                    Bring your events to life. Manage every performance with Eventify.
+                </p>
+            </div>
+
+            <div class="banner-emoji">
+                🎸 🎤 🎹
+            </div>
+
+        </section>
+
+
+        <!-- EVENT COLLECTION -->
+
+        <section class="panel" id="events">
+
+            <div class="panel-heading">
+
+                <div>
+                    <div class="section-kicker">EVENT MANAGEMENT</div>
+
+                    <h2>Music Event Collection</h2>
+
+                    <p class="panel-sub">
+                        All music events stored in your database.
+                    </p>
+                </div>
+
+                <button class="button soft" id="refreshBtn">
+                    ↻ Refresh
+                </button>
+
+            </div>
+
+
+            <!-- SEARCH AND FILTER -->
+
+            <div class="toolbar">
+
+                <label class="search">
+                    <span>⌕</span>
+
+                    <input
+                        type="search"
+                        id="searchInput"
+                        placeholder="Search event, artist, venue or city..."
+                    >
+                </label>
+
+
+                <select id="genreFilter">
+                    <option value="">All genres</option>
+                    <option value="Pop">Pop</option>
+                    <option value="Rock">Rock</option>
+                    <option value="Classical">Classical</option>
+                    <option value="Jazz">Jazz</option>
+                    <option value="Hip-Hop">Hip-Hop</option>
+                    <option value="Electronic">Electronic</option>
+                    <option value="Bollywood">Bollywood</option>
+                    <option value="Other">Other</option>
+                </select>
+
+
+                <select id="statusFilter">
+                    <option value="">All statuses</option>
+                    <option value="Upcoming">Upcoming</option>
+                    <option value="Ongoing">Ongoing</option>
+                    <option value="Completed">Completed</option>
+                    <option value="Cancelled">Cancelled</option>
+                </select>
+
+            </div>
+
+
+            <div id="alertBox" class="alert hidden" role="status"></div>
+
+
+            <!-- EVENT TABLE -->
+
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>EVENT</th>
+                            <th>ARTIST</th>
+                            <th>GENRE</th>
+                            <th>VENUE</th>
+                            <th>CITY</th>
+                            <th>EVENT DATE</th>
+                            <th>TICKET PRICE</th>
+                            <th>STATUS</th>
+                            <th>ACTIONS</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="eventTableBody">
+
+                        <tr>
+                            <td colspan="9" class="empty">
+                                Loading music events...
+                            </td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+
+            <div class="table-bottom">
+                <span id="recordCount">Showing 0 events</span>
+                <span>Live data from Spring Boot API</span>
+            </div>
+
+        </section>
+
+
+        <footer>
+            Eventify <span>✦</span>
+            Music Event Management System
+        </footer>
+
+    </main>
+
+</div>
+
+
+<!-- ADD / EDIT MODAL -->
+
+<div class="modal-overlay hidden" id="modalOverlay">
+
+    <section class="modal" role="dialog" aria-modal="true">
+
+        <div class="modal-top">
+
+            <div>
+                <div class="section-kicker">EVENT INFORMATION</div>
+
+                <h2 id="modalTitle">Create a new event</h2>
+
+                <p class="panel-sub">
+                    Enter the music event details below.
+                </p>
+            </div>
+
+            <button type="button" class="close-button" id="closeBtn">
+                ×
+            </button>
+
+        </div>
+
+
+        <form id="eventForm">
+
+            <input type="hidden" id="eventId">
+
+
+            <div class="form-grid">
+
+                <label class="field">
+                    Event name <b>*</b>
+
+                    <input
+                        type="text"
+                        id="eventName"
+                        maxlength="200"
+                        placeholder="e.g. Musical Night 2026"
+                        required
+                    >
+                </label>
+
+
+                <label class="field">
+                    Artist name <b>*</b>
+
+                    <input
+                        type="text"
+                        id="artistName"
+                        maxlength="150"
+                        placeholder="Enter artist name"
+                        required
+                    >
+                </label>
+
+
+                <label class="field">
+                    Music genre <b>*</b>
+
+                    <select id="musicGenre" required>
+                        <option value="">Select genre</option>
+                        <option value="Pop">🎤 Pop</option>
+                        <option value="Rock">🎸 Rock</option>
+                        <option value="Classical">🎻 Classical</option>
+                        <option value="Jazz">🎷 Jazz</option>
+                        <option value="Hip-Hop">🎧 Hip-Hop</option>
+                        <option value="Electronic">🎹 Electronic</option>
+                        <option value="Bollywood">🎬 Bollywood</option>
+                        <option value="Other">🎵 Other</option>
+                    </select>
+                </label>
+
+
+                <label class="field">
+                    Event status <b>*</b>
+
+                    <select id="eventStatus" required>
+                        <option value="Upcoming">Upcoming</option>
+                        <option value="Ongoing">Ongoing</option>
+                        <option value="Completed">Completed</option>
+                        <option value="Cancelled">Cancelled</option>
+                    </select>
+                </label>
+
+
+                <label class="field">
+                    Venue <b>*</b>
+
+                    <input
+                        type="text"
+                        id="venue"
+                        maxlength="200"
+                        placeholder="Enter event venue"
+                        required
+                    >
+                </label>
+
+
+                <label class="field">
+                    City <b>*</b>
+
+                    <input
+                        type="text"
+                        id="city"
+                        maxlength="100"
+                        placeholder="Enter city"
+                        required
+                    >
+                </label>
+
+
+                <label class="field">
+                    Event date <b>*</b>
+
+                    <input
+                        type="date"
+                        id="eventDate"
+                        required
+                    >
+                </label>
+
+
+                <label class="field">
+                    Ticket price (₹) <b>*</b>
+
+                    <input
+                        type="number"
+                        id="ticketPrice"
+                        min="0"
+                        step="0.01"
+                        placeholder="e.g. 999"
+                        required
+                    >
+                </label>
+
+            </div>
+
+
+            <div class="modal-actions">
+
+                <button type="button" class="button soft" id="cancelBtn">
+                    Cancel
+                </button>
+
+                <button type="submit" class="button primary" id="saveBtn">
+                    Create Event
+                </button>
+
+            </div>
+
+        </form>
+
+    </section>
+
+</div>
+
+
+<!-- VIEW EVENT MODAL -->
+
+<div class="modal-overlay hidden" id="viewOverlay">
+
+    <section class="modal view-modal">
+
+        <div class="modal-top">
+
+            <div>
+                <div class="section-kicker">EVENT DETAILS</div>
+
+                <h2>🎵 Event Overview</h2>
+
+                <p class="panel-sub">
+                    Complete information about this music event.
+                </p>
+            </div>
+
+            <button type="button" class="close-button" id="closeViewBtn">
+                ×
+            </button>
+
+        </div>
+
+
+        <div id="viewDetails" class="view-details"></div>
+
+
+        <div class="modal-actions">
+
+            <button type="button" class="button soft" id="closeViewAction">
+                Close
+            </button>
+
+        </div>
+
+    </section>
+
+</div>
+
+
+<script src="script.js"></script>
+
+</body>
+</html>
